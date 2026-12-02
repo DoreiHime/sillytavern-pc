@@ -24,9 +24,9 @@ $repoJson = gh repo view $Repo --json nameWithOwner,owner,visibility 2>$null
 if ($LASTEXITCODE -ne 0) {
     Fail "Repository $Repo is not accessible or does not exist yet"
 }
-$repo = $repoJson | ConvertFrom-Json
-if ($repo.owner.login -ne $ExpectedUser) {
-    Fail "Repository owner is '$($repo.owner.login)', expected '$ExpectedUser'"
+$repoObj = $repoJson | ConvertFrom-Json
+if ($repoObj.owner.login -ne $ExpectedUser) {
+    Fail "Repository owner is '$($repoObj.owner.login)', expected '$ExpectedUser'"
 }
 $collabJson = gh api "repos/$Repo/collaborators" 2>$null
 if ($LASTEXITCODE -ne 0) {
