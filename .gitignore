@@ -10,7 +10,11 @@ userdata/
 *.log
 
 # Local SillyTavern data
-sillytavern-desktop/vendor/sillytavern/data/
+sillytavern-desktop/vendor/sillytavern/data/**
+!sillytavern-desktop/vendor/sillytavern/data/.gitkeep
+!sillytavern-desktop/vendor/sillytavern/data/default-user/
+!sillytavern-desktop/vendor/sillytavern/data/default-user/characters/
+!sillytavern-desktop/vendor/sillytavern/data/default-user/characters/default_Assistant.png
 sillytavern-desktop/vendor/sillytavern/backups/
 sillytavern-desktop/vendor/sillytavern/.gemini/
 sillytavern-desktop/vendor/sillytavern/.vscode/
