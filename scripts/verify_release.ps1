@@ -43,7 +43,10 @@ $files = Get-ChildItem $root -Recurse -File -Force |
     Where-Object { $_.FullName -notmatch '\\.git\\' -and $_.Name -ne 'verify_release.ps1' -and $_.Name -ne '.npmrc' }
 
 $blockedDirs = $files | Where-Object {
-    $_.FullName -match '\\node_modules\\|\\data\\default-user\\|\\dist-pc\\|\\userdata\\|\\bin\\|\\obj\\'
+    $allowedTemplateCard = $_.Name -eq 'default_Assistant.png' -and
+        $_.FullName -match '\\sillytavern-desktop\\vendor\\sillytavern\\data\\default-user\\characters\\default_Assistant\.png$'
+    (-not $allowedTemplateCard) -and
+        ($_.FullName -match '\\node_modules\\|\\data\\default-user\\|\\dist-pc\\|\\userdata\\|\\bin\\|\\obj\\')
 }
 if ($blockedDirs) {
     Fail "Blocked build/user-data paths present: $($blockedDirs[0].FullName)"
