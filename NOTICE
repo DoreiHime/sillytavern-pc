@@ -1,0 +1,20 @@
+# NOTICE
+
+This repository is a Windows desktop wrapper around SillyTavern and includes a
+modified copy of the SillyTavern source tree under
+`sillytavern-desktop/vendor/sillytavern/`.
+
+Upstream project:
+- Name: SillyTavern
+- Repository: https://github.com/SillyTavern/SillyTavern
+- Version included: 1.19.1
+- License: GNU Affero General Public License v3.0 (AGPL-3.0)
+
+The full AGPL-3.0 license text is provided in `LICENSE`.
+
+The wrapper code, build scripts, and the modifications to the bundled
+SillyTavern source are distributed under AGPL-3.0. Copyright in the upstream
+SillyTavern code remains with its original authors and contributors.
+
+This repository does not contain user chat data, user character cards, API
+keys, or runtime configuration.

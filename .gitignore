@@ -1,0 +1,22 @@
+# Build outputs and local state
+**/bin/
+**/obj/
+**/node_modules/
+dist-pc/
+userdata/
+*.zip
+*.pdb
+*.db
+*.log
+
+# Local SillyTavern data
+sillytavern-desktop/vendor/sillytavern/data/
+sillytavern-desktop/vendor/sillytavern/backups/
+sillytavern-desktop/vendor/sillytavern/.gemini/
+sillytavern-desktop/vendor/sillytavern/.vscode/
+*.npmrc
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vs/

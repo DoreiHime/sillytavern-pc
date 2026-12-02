@@ -1,0 +1,26 @@
+SillyTavern 桌面版（WebView2 外壳）
+====================================
+
+双击 SillyTavern.exe 即可。程序会自动在后台启动内置的 SillyTavern 服务，
+然后在窗口里加载界面，不需要安装 Node，也不需要开浏览器。
+
+首次启动会做两件事，需要一点时间（通常 30-90 秒）：
+  1. 把随程序携带的 SillyTavern 复制到 %APPDATA%\SillyTavern\st；
+  2. 首次运行 SillyTavern，生成配置和用户数据。
+之后再启动只需几秒。
+
+数据与日志
+  %APPDATA%\SillyTavern\st            角色卡、聊天记录、配置（config.yaml）
+  %APPDATA%\SillyTavern\logs          启动日志 launcher.log、服务日志 server.log
+  %APPDATA%\SillyTavern\port.json     当前使用的端口
+
+想换数据目录（例如放 U 盘）：
+  set ST_DESKTOP_USER_DATA=D:\SillyTavernData
+  SillyTavern.exe
+
+常见问题
+  · 窗口没出现、或一直停在“正在启动”：
+    看 %APPDATA%\SillyTavern\logs\server.log 和 launcher.log。
+  · 端口被占用：程序会自动从 8000 往后找空闲端口，菜单“服务 → 在默认浏览器中打开”可以看到实际地址。
+  · 杀毒软件提示：exe 未做代码签名，添加信任即可。
+  · 需要 WebView2 运行时：Windows 10/11 一般自带（Edge 内核），缺失时安装 Microsoft Edge WebView2 Runtime。
